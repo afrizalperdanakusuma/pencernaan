@@ -1,0 +1,348 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Petualangan Pencernaan</title>
+<meta name="claude:search" content="Modul belajar interaktif IPA SMP kelas VIII tentang sistem pencernaan manusia. Siswa membalik kartu nutrisi dan enzim, mengklik organ pada diagram, mencocokkan kasus, lalu mengerjakan kuis 10 soal dengan pembahasan. Cocok dibuka di HP atau proyektor.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Layout: satu kolom bab berurutan, diagram dua kolom di desktop */
+:root{--bg:#f3f8f6;--card:#ffffff;--ink:#14312f;--mut:#4d6a67;--line:#cfe0dc;--teal:#0b7a70;--on-teal:#ffffff;--sun:#ffc43d;--on-sun:#33250a;--pink:#e7667c;--ok:#18753b;--okbg:#def3e4;--no:#b3261e;--nobg:#fde6e3;--skin:#f4dccb;--organ:#f2a0ab;--organ2:#e57d8c;--liver:#a8604c;--panc:#eec46a;
+--f:'Figtree',system-ui,sans-serif;--d:'Baloo 2','Figtree',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c1b;--card:#162a28;--ink:#e6f3f0;--mut:#a3bfbb;--line:#2c4744;--teal:#45c4b3;--on-teal:#06201d;--ok:#7fd99a;--okbg:#17391f;--no:#ffa49b;--nobg:#431d1a;--skin:#34423f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c1b;--card:#162a28;--ink:#e6f3f0;--mut:#a3bfbb;--line:#2c4744;--teal:#45c4b3;--on-teal:#06201d;--ok:#7fd99a;--okbg:#17391f;--no:#ffa49b;--nobg:#431d1a;--skin:#34423f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+*{box-sizing:border-box}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px}
+nav a:hover{background:var(--card)}
+nav .done{margin-left:auto;background:var(--okbg);color:var(--ok);white-space:nowrap;font-weight:700;font-size:14px;padding:8px 12px;border-radius:99px}
+h1,h2,h3{font-family:var(--d);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+h3{font-size:1.25rem}
+p{margin:0;max-width:65ch}
+section{padding-block:40px;display:flex;flex-direction:column;gap:18px}
+section+section{border-top:2px dashed var(--line)}
+.hint{color:var(--mut)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--teal);color:var(--on-teal);border:0;border-radius:14px;padding:13px 22px;font-weight:700;text-decoration:none;align-self:flex-start;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
+.hero>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hero svg{width:100%;height:auto}
+.route{stroke-dasharray:4 12;animation:jalan 1.4s linear infinite}
+@keyframes jalan{to{stroke-dashoffset:-32}}
+.goals{background:var(--card);border-radius:18px;padding:18px 20px}
+.goals ol{margin:8px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flip{perspective:900px;background:none;border:0;padding:0;text-align:left;display:flex;min-width:0}
+.flip .in{display:grid;width:100%;transform-style:preserve-3d;transition:transform .5s}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:168px;overflow-wrap:anywhere}
+.face.back{transform:rotateY(180deg);background:var(--teal);color:var(--on-teal);border-color:var(--teal);font-size:15px;line-height:1.4}
+.face b{font-family:var(--d);font-size:1.3rem;line-height:1.15}
+.emo{font-size:2.3rem;line-height:1.2}
+.face small{color:var(--mut);font-size:14px}
+.fact{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{border-radius:12px;padding:10px 14px}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.no{background:var(--nobg);color:var(--no)}
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{position:relative;max-width:420px;width:100%;margin:0 auto}
+.stage svg{width:100%;height:auto;display:block}
+.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--card);background:var(--teal);color:var(--on-teal);font:800 18px var(--d);padding:0;animation:kedip 1.8s ease-out infinite}
+.spot.seen{background:var(--ok);color:var(--card);animation:none}
+.spot[aria-pressed="true"]{background:var(--sun);color:var(--on-sun);animation:none;transform:scale(1.12)}
+@keyframes kedip{0%{box-shadow:0 0 0 0 var(--sun)}80%,100%{box-shadow:0 0 0 12px transparent}}
+.panel{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:calc(64px + env(safe-area-inset-top,0px))}
+.panel .zoom{width:100%;max-height:200px;background:var(--bg);border-radius:12px}
+.panel h4{margin:0;font-size:15px;color:var(--teal)}
+.panel ul{margin:4px 0 0;padding-left:20px}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.case{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font-size:15px}
+.case.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.case.drag{position:relative;z-index:8;pointer-events:none;opacity:.92}
+.drop{border:2px dashed var(--teal);background:transparent;border-radius:14px;padding:14px 10px;min-height:64px;font-weight:700;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.drop.over{background:var(--card);border-style:solid}
+.drop.ok{border:2px solid var(--ok);background:var(--okbg);color:var(--ok)}
+.drop.no{border:2px solid var(--no);background:var(--nobg);color:var(--no)}
+.drop span{font-weight:400;font-size:13px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.tips li,.sum{background:var(--card);border-radius:14px;padding:14px 16px}
+.sum{border-left:0;border:2px solid var(--sun)}
+.sum ul{list-style:"✅  ";padding-left:24px;margin:8px 0 0}
+.q{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:transparent;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.opt[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);font-weight:700}
+.q svg{max-width:240px;width:100%;margin:0 auto}
+.score{font:800 clamp(3rem,12vw,5rem)/1 var(--d);color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=text],textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-width:0;width:100%;max-width:360px}
+footer{padding-block:24px 40px;color:var(--mut);font-size:14px}
+@media (max-width:720px){.hero,.anat{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.panel{position:static}.face{padding:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<nav aria-label="Bagian modul"><div class="wrap">
+<a href="#nutrisi">Nutrisi</a><a href="#organ">Organ</a><a href="#enzim">Enzim</a><a href="#latihan">Latihan</a><a href="#kuis">Kuis</a>
+<span class="done" id="done" hidden>✓ Selesai</span>
+</div></nav>
+
+<main class="wrap">
+<section id="mulai">
+<div class="hero">
+<div>
+<h1>Ke Mana Perginya Makanan yang Kita Makan?</h1>
+<p>Pernah kepikiran bagaimana sepotong ayam goreng dan nasi bisa berubah menjadi tenaga untuk kamu lari atau berpikir di kelas? Yuk, ikuti perjalanan makanan di dalam tubuhmu!</p>
+<a class="btn" href="#nutrisi">Mulai Petualangan ↓</a>
+<p class="hint">IPA Kelas VIII · sekitar 15–20 menit</p>
+</div>
+<svg viewBox="0 0 440 300" role="img" aria-label="Siswa makan nasi, ayam goreng, sayur, dan buah. Garis putus-putus mengarah ke siluet tubuh.">
+<g fill="var(--skin)"><circle cx="360" cy="62" r="34"/><path d="M322 108q38-18 76 0l22 100h-22l-10-55v127h-24v-76h-8v76h-24V153l-10 55h-22z"/></g>
+<path d="M360 78v62q30 4 22 30-8 18-30 12-16 8 2 18t26 4" fill="none" stroke="var(--organ2)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 150q-6-80 54-82t58 74l-18-30q-30 10-70 2z" fill="#3b2a24"/>
+<circle cx="108" cy="124" r="42" fill="#e9b58f"/><path d="M68 112q40 8 66-18 8 16 16 20-6-44-44-42t-38 40z" fill="#3b2a24"/>
+<circle cx="94" cy="126" r="4" fill="#3b2a24"/><circle cx="124" cy="126" r="4" fill="#3b2a24"/><path d="M98 143q12 12 24 0z" fill="#8c2f39"/>
+<path d="M54 240q4-70 54-70t56 70z" fill="#fff" stroke="var(--line)" stroke-width="2"/><path d="M98 172h22l-5 14 7 38-13 12-13-12 7-38z" fill="#1f4e8c"/>
+<path d="M156 206q30 6 34-30" fill="none" stroke="#e9b58f" stroke-width="16" stroke-linecap="round"/><path d="M190 176l-8-26" stroke="var(--mut)" stroke-width="6" stroke-linecap="round"/><ellipse cx="180" cy="143" rx="9" ry="12" fill="var(--mut)"/>
+<rect x="14" y="240" width="224" height="12" rx="6" fill="#b9814f"/>
+<ellipse cx="118" cy="232" rx="88" ry="16" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+<path d="M54 230q4-30 34-28t30 28z" fill="#fffaf0" stroke="#d9cdb4" stroke-width="2"/>
+<path d="M112 226q-4-24 22-24t22 16l14 6-4 10-14-4q-24 14-40-4z" fill="#d98a2b"/>
+<g fill="#3f9b4b"><circle cx="170" cy="222" r="11"/><circle cx="184" cy="225" r="10"/><circle cx="176" cy="212" r="9"/></g>
+<circle cx="52" cy="226" r="12" fill="#ff8a1f"/>
+<path class="route" d="M196 140C230 60 290 30 346 72" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="goals"><h3>Setelah modul ini, kamu bisa</h3>
+<ol><li>Mengenali jenis zat makanan dan fungsinya.</li><li>Mengurutkan organ dan kelenjar pencernaan.</li><li>Membedakan pencernaan mekanis dan kimiawi, termasuk peran enzim.</li><li>Menganalisis gangguan pencernaan dan cara menjaga kesehatannya.</li></ol></div>
+</section>
+
+<section id="nutrisi">
+<h2>Mengenal Nutrisi, Bahan Bakar Tubuh</h2>
+<p class="hint">Klik atau ketuk setiap kartu untuk tahu fungsi rahasianya bagi tubuhmu!</p>
+<div class="grid" id="nutri"></div>
+<div class="fact"><h3>Cek Fakta Gizi</h3><div id="fakta" class="fact" style="padding:0"></div></div>
+</section>
+
+<section id="organ">
+<h2>Peta Perjalanan Makanan</h2>
+<p class="hint">Klik titik pada organ secara berurutan dari nomor 1 sampai 6 untuk melihat proses pencernaannya!</p>
+<div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<p id="count" aria-live="polite">0 dari 6 organ dijelajahi</p>
+<div class="anat">
+<div class="stage" id="stage">
+<svg viewBox="0 0 360 520" role="img" aria-label="Diagram saluran pencernaan manusia dilihat dari depan">
+<g id="art">
+<path d="M180 12c-44 0-62 30-62 66 0 30 14 52 32 62v18c-40 8-84 22-90 70L48 520h264l-12-292c-6-48-50-62-90-70v-18c18-10 32-32 32-62 0-36-18-66-62-66z" fill="var(--skin)"/>
+<g fill="var(--panc)" opacity=".8"><ellipse cx="141" cy="92" rx="11" ry="16"/><ellipse cx="219" cy="92" rx="11" ry="16"/></g>
+<path d="M156 98q24-12 48 0-24 28-48 0z" fill="#8c2f39"/><path d="M162 98q18 6 36 0" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M180 112v112q2 24 24 30" fill="none" stroke="var(--organ2)" stroke-width="14" stroke-linecap="round"/>
+<path d="M92 260q20-40 92-24 8 26-24 40-34 18-58 24-18-12-10-40z" fill="var(--liver)"/>
+<ellipse cx="146" cy="290" rx="10" ry="15" fill="#5f9e55"/>
+<path d="M192 252q22-26 52-10 24 24 6 58-22 32-66 22-14-4-12-16t24-10q26 0 20-20-6-14-24-24z" fill="var(--organ)" stroke="var(--organ2)" stroke-width="4"/>
+<path d="M168 322q30-14 82-6 8 10-4 14-40-2-74 6z" fill="var(--panc)"/>
+<path d="M118 428V352q0-14 16-12h92q18 0 18 18v62q0 28-34 28-30 0-30 20v18" fill="none" stroke="var(--organ2)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 432q-10 14-2 26" fill="none" stroke="var(--organ2)" stroke-width="7" stroke-linecap="round"/>
+<path d="M148 368h58q14 0 14 12t-14 12h-54q-14 0-14 12t14 12h56q14 0 12 11t-18 11h-38" fill="none" stroke="var(--organ)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="180" cy="492" r="8" fill="#8c2f39"/>
+</g>
+</svg>
+</div>
+<div class="panel" id="panel" aria-live="polite"><h3>Siap berangkat?</h3><p>Mulai dari titik <b>1</b> di mulut. Penjelasannya akan muncul di sini.</p></div>
+</div>
+<p><b>Kelenjar pencernaan</b> membantu dari luar jalur makanan: <b>kelenjar ludah</b> (ptialin), <b>hati</b> (empedu, disimpan di kantung empedu), dan <b>pankreas</b> (amilase, tripsin, lipase). Lambung dan usus halus juga punya kelenjar di dindingnya.</p>
+</section>
+
+<section id="enzim">
+<h2>Kartu Hafalan Enzim</h2>
+<p class="hint">Tebak dulu fungsinya, lalu balik kartunya. Getah empedu bukan enzim, jadi tidak ada di sini.</p>
+<div class="grid" id="enz"></div>
+</section>
+
+<section id="latihan">
+<h2>Latihan: Seret dan Cocokkan</h2>
+<p class="hint">Tarik kartu di sebelah kiri ke jawaban yang sesuai di sebelah kanan. Bisa juga ketuk kartunya, lalu ketuk jawabannya.</p>
+<h3>Tebak Masalah Pencernaan</h3>
+<div id="g1"></div>
+<h3>Enzim dan Fungsinya</h3>
+<div id="g2"></div>
+<h3>Cara menjaga pencernaanmu</h3>
+<ul class="tips"><li>Makan teratur, jangan sering melewatkan sarapan.</li><li>Perbanyak sayur dan buah untuk serat.</li><li>Minum air putih cukup, sekitar 8 gelas sehari.</li><li>Cuci tangan pakai sabun dan pilih jajanan yang bersih.</li><li>Kunyah makanan sampai halus.</li><li>Kalau sakit perut hebat atau diare tidak membaik, beri tahu orang tua dan periksa ke dokter.</li></ul>
+</section>
+
+<section id="rangkum">
+<h2>Rangkuman</h2>
+<div class="sum"><b>Ingat Kuncinya!</b><ul><li><b>Pencernaan mekanis</b> mengubah ukuran makanan secara fisik (mengunyah dan meremas).</li><li><b>Pencernaan kimiawi</b> mengubah zat makanan dengan bantuan enzim.</li><li>Urutan jalur: mulut → kerongkongan → lambung → usus halus → usus besar → rektum dan anus.</li></ul></div>
+<a class="btn" href="#kuis">Lanjut ke Kuis Akhir Bab (10 Soal)</a>
+</section>
+
+<section id="kuis">
+<h2>Evaluasi Akhir Bab</h2>
+<p class="hint">10 soal pilihan ganda. Skor dan pembahasan muncul setelah semua dijawab. Target nilai: di atas 75.</p>
+<div id="quiz"></div>
+</section>
+</main>
+<footer class="wrap">Modul ini tidak mengirim atau menyimpan data ke server. Kemajuan hanya diingat di perangkat ini.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+const store={get(){try{return localStorage.getItem('pencernaan-nilai')}catch(e){return null}},set(v){try{localStorage.setItem('pencernaan-nilai',v)}catch(e){}}};
+if(store.get())$('#done').hidden=false;
+
+function flip(box,front,back){
+  const b=el('button','flip');b.type='button';b.setAttribute('aria-pressed','false');
+  const i=el('span','in'),f=el('span','face',front),k=el('span','face back',back);
+  k.setAttribute('aria-hidden','true');i.append(f,k);b.append(i);
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f.setAttribute('aria-hidden',on);k.setAttribute('aria-hidden',!on)};
+  box.append(b);
+}
+[['🍚🍞🥔','Karbohidrat','Nasi, roti, kentang','Sumber energi utama tubuh. Tanpa karbohidrat, tubuh cepat lemas dan sulit konsentrasi.'],
+['🥚🐟','Protein','Telur, ikan, tempe','Zat pembangun: memperbaiki sel yang rusak dan membantu pertumbuhan tinggi badanmu.'],
+['🥑🥜🧀','Lemak','Alpukat, kacang, keju','Cadangan energi jangka panjang, pelindung organ dalam, dan pelarut vitamin A, D, E, K.'],
+['🍊🥕🥬','Vitamin','Jeruk, wortel, sayuran','Pengatur kerja organ dan penjaga daya tahan agar kamu tidak gampang sakit.'],
+['🥛🐟🍌','Mineral','Susu, ikan teri, pisang','Membentuk tulang dan gigi (kalsium) serta membantu pembentukan sel darah merah (zat besi).'],
+['💧','Air','Segelas air putih','Pelarut zat makanan, pengatur suhu tubuh, dan pelancar pencernaan. Minum sekitar 8 gelas sehari.']
+].forEach(n=>flip($('#nutri'),`<span class="emo" aria-hidden="true">${n[0]}</span><b>${n[1]}</b><small>${n[2]}</small>`,`<b>${n[1]}</b><span>${n[3]}</span>`));
+
+[['Ptialin','Kelenjar ludah (mulut)','Mengubah amilum menjadi maltosa.'],
+['Pepsin','Lambung','Memecah protein menjadi pepton.'],
+['Renin','Lambung','Mengendapkan protein susu (kasein).'],
+['Amilase','Pankreas, bekerja di usus halus','Mengubah amilum menjadi gula yang lebih sederhana.'],
+['Tripsin','Pankreas, bekerja di usus halus','Memecah pepton menjadi molekul lebih kecil hingga asam amino.'],
+['Lipase','Pankreas, bekerja di usus halus','Mengubah lemak menjadi asam lemak dan gliserol.']
+].forEach(z=>flip($('#enz'),`<span class="emo" aria-hidden="true">🧪</span><b>${z[0]}</b><small>Dari mana? Untuk apa?</small>`,`<b>${z[0]}</b><span><strong>Sumber:</strong> ${z[1]}</span><span><strong>Fungsi:</strong> ${z[2]}</span>`));
+
+/* cek fakta */
+[['Lemak harus dihindari sama sekali karena tidak berguna.',false,'Lemak tetap dibutuhkan sebagai cadangan energi, pelindung organ, dan pelarut vitamin A, D, E, K. Yang penting jumlahnya tidak berlebihan.'],
+['Tempe bisa menjadi sumber protein.',true,'Tempe dibuat dari kedelai yang kaya protein.'],
+['Air hanya menghilangkan haus dan tidak berhubungan dengan pencernaan.',false,'Air melarutkan zat makanan dan memperlancar pencernaan. Kurang minum bisa memicu sembelit.']
+].forEach(f=>{
+  const w=el('div','col'),r=el('div','row'),m=el('p','msg');m.hidden=true;m.setAttribute('role','status');
+  w.append(el('p','',f[0]),r,m);
+  [['Fakta',true],['Mitos',false]].forEach(o=>{const b=el('button','btn alt',o[0]);b.type='button';b.onclick=()=>{const ok=o[1]===f[1];m.className='msg '+(ok?'ok':'no');m.textContent=(ok?'Betul! ':'Belum tepat. ')+f[2];m.hidden=false};r.append(b)});
+  $('#fakta').append(w);
+});
+
+/* diagram */
+const organ=[
+{n:'Mulut',s:'Pintu Gerbang Pencernaan',x:180,y:100,v:'120 62 120 76',b:[['Pencernaan mekanis',['Gigi memotong dan mengunyah makanan jadi kecil.','Lidah membantu mendorong makanan.']],['Pencernaan kimiawi',['Kelenjar ludah menghasilkan enzim ptialin (amilase) yang mengubah amilum menjadi maltosa.','Coba kunyah nasi putih lama-lama, pasti terasa agak manis!']]]},
+{n:'Kerongkongan (Esofagus)',s:'Jalur Luncur',x:180,y:180,v:'120 108 120 160',b:[['Proses',['Gumpalan makanan (bolus) didorong ke lambung lewat gerak peristaltik, yaitu otot dinding yang meremas dan mendorong.','Di sini tidak terjadi pencernaan oleh enzim.']]]},
+{n:'Lambung',s:'Pengaduk dan Pemecah Protein',x:230,y:272,v:'155 224 115 115',b:[['Pencernaan mekanis',['Otot lambung meremas dan mengaduk makanan sampai menjadi bubur (kim).']],['Pencernaan kimiawi (getah lambung)',['Asam klorida (HCl): membunuh kuman dan mengasamkan makanan.','Pepsin: memecah protein menjadi pepton.','Renin: mengendapkan protein susu (kasein).']]]},
+{n:'Usus Halus',s:'Pusat Penyerapan Sari Makanan',x:180,y:392,v:'122 345 116 105',b:[['Usus 12 jari (duodenum)',['Getah empedu dari hati mengemulsikan lemak.','Amilase: amilum → gula sederhana.','Tripsin: pepton → asam amino.','Lipase: lemak → asam lemak dan gliserol.']],['Penyerapan (usus kosong dan usus penyerapan/ileum)',['Sari makanan diserap jonjot usus (vili), lalu diedarkan ke seluruh tubuh lewat darah.']]]},
+{n:'Usus Besar',s:'Pengatur Kadar Air',x:118,y:368,v:'92 316 176 150',b:[['Proses',['Sisa makanan yang tidak tercerna masuk ke sini.','Air diserap kembali.','Bakteri Escherichia coli membantu membusukkan sisa makanan menjadi feses dan menghasilkan vitamin K.']]]},
+{n:'Rektum dan Anus',s:'Pintu Keluar',x:180,y:470,v:'130 440 100 66',b:[['Proses',['Feses disimpan sementara di rektum sampai penuh.','Feses dikeluarkan lewat anus saat buang air besar (defekasi).']]]}];
+const seen=new Set(),spots=[];
+function openOrgan(i){
+  const o=organ[i],p=$('#panel');seen.add(i);
+  spots.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.classList.toggle('seen',seen.has(j))});
+  p.innerHTML=`<h3>${i+1}. ${o.n}</h3><p class="hint">${o.s}</p><svg class="zoom" viewBox="${o.v}" role="img" aria-label="Gambar ${o.n} diperbesar"><use href="#art"/></svg>`+o.b.map(s=>`<div><h4>${s[0]}</h4><ul>${s[1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+  const nx=el('button','btn',i<5?`Lanjut ke ${organ[i+1].n} →`:'Lanjut ke Kartu Enzim ↓');nx.type='button';
+  nx.onclick=()=>{if(i<5){openOrgan(i+1);p.scrollIntoView({block:'nearest'})}else $('#enzim').scrollIntoView()};p.append(nx);
+  $('#bar').style.width=seen.size/6*100+'%';
+  $('#count').textContent=seen.size===6?'Hebat! Semua organ sudah kamu jelajahi 🎉':`${seen.size} dari 6 organ dijelajahi`;
+}
+organ.forEach((o,i)=>{const b=el('button','spot',i+1);b.type='button';b.style.left=o.x/360*100+'%';b.style.top=o.y/520*100+'%';b.setAttribute('aria-label',`${i+1}. ${o.n}`);b.setAttribute('aria-pressed','false');b.onclick=()=>{openOrgan(i);if(matchMedia('(max-width:720px)').matches)$('#panel').scrollIntoView({block:'start'})};spots.push(b);$('#stage').append(b)});
+
+/* seret dan cocokkan */
+function game(root,pairs,order){
+  const wrap=el('div','col'),g=el('div','game'),L=el('div','col'),R=el('div','col'),msg=el('p','msg'),again=el('button','btn alt','Ulangi');
+  msg.hidden=true;msg.setAttribute('role','status');again.type='button';g.append(L,R);wrap.append(g,msg,again);root.replaceChildren(wrap);
+  again.onclick=()=>game(root,pairs,order);
+  let sel=null,left=pairs.length;
+  function say(ok,t){msg.className='msg '+(ok?'ok':'no');msg.textContent=t;msg.hidden=false}
+  function pick(c){if(sel)sel.classList.remove('sel');sel=c;if(c)c.classList.add('sel')}
+  function place(c,d){
+    if(d.dataset.done)return;
+    const p=pairs[c.dataset.i];
+    if(+d.dataset.i===+c.dataset.i){
+      d.dataset.done=1;d.className='drop ok';d.append(el('span','','✓ '+p.c));c.remove();pick(null);left--;
+      say(true,left?'Benar! '+p.why:'Benar! '+p.why+' Semua sudah cocok 🎉');
+    }else{d.className='drop no';say(false,'✗ Belum tepat. Petunjuk: '+p.hint);setTimeout(()=>{if(!d.dataset.done)d.className='drop'},1200)}
+  }
+  pairs.forEach((p,i)=>{
+    const c=el('button','case',p.c);c.type='button';c.dataset.i=i;L.append(c);
+    let sx,sy,moved=false,over=null;
+    c.onpointerdown=e=>{sx=e.pageX;sy=e.pageY;moved=false;c.setPointerCapture(e.pointerId)};
+    c.onpointermove=e=>{
+      if(!c.hasPointerCapture(e.pointerId))return;
+      if(e.clientY<90)scrollBy({top:-14,behavior:'instant'});else if(e.clientY>innerHeight-60)scrollBy({top:14,behavior:'instant'});
+      const dx=e.clientX+scrollX-sx,dy=e.clientY+scrollY-sy;
+      if(!moved&&Math.hypot(dx,dy)<8)return;
+      moved=true;c.classList.add('drag');c.style.transform=`translate(${dx}px,${dy}px)`;
+      const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop');
+      if(over&&over!==t)over.classList.remove('over');
+      over=t&&R.contains(t)?t:null;if(over)over.classList.add('over');
+    };
+    const end=e=>{c.classList.remove('drag');c.style.transform='';const t=over;over=null;if(t){t.classList.remove('over');if(e.type==='pointerup')place(c,t)}};
+    c.onpointerup=end;c.onpointercancel=end;
+    c.onclick=()=>{if(moved){moved=false;return}pick(sel===c?null:c)};
+  });
+  order.forEach(i=>{const d=el('button','drop',pairs[i].a);d.type='button';d.dataset.i=i;d.onclick=()=>{if(sel)place(sel,d);else if(!d.dataset.done)say(false,'Pilih dulu salah satu kartu di sebelah kiri.')};R.append(d)});
+}
+game($('#g1'),[
+{c:'Kasus A: Sering telat makan dan suka makanan super pedas, dinding lambung terasa perih.',a:'Maag (Gastritis)',why:'Maag adalah radang dinding lambung. Penyebab lainnya antara lain bakteri H. pylori dan obat pereda nyeri tertentu.',hint:'perhatikan organ mana yang terasa perih.'},
+{c:'Kasus B: Jarang makan sayur dan buah serta kurang minum, feses keras dan sulit keluar.',a:'Sembelit (Konstipasi)',why:'Kurang serat dan air membuat feses mengeras.',hint:'fesesnya keras atau encer?'},
+{c:'Kasus C: Jajan sembarangan yang terkontaminasi bakteri, usus besar gagal menyerap air dan feses encer.',a:'Diare',why:'Air tidak terserap sehingga feses encer. Minum cukup atau oralit agar tidak kekurangan cairan.',hint:'cari gangguan dengan feses yang banyak mengandung air.'}],[2,0,1]);
+game($('#g2'),[
+{c:'Mengubah amilum menjadi maltosa di mulut',a:'Ptialin',why:'Ptialin ada di air ludah.',hint:'enzim ini ada di air ludah.'},
+{c:'Memecah protein menjadi pepton',a:'Pepsin',why:'Pepsin bekerja di lambung yang asam.',hint:'enzim lambung untuk protein.'},
+{c:'Mengendapkan protein susu (kasein)',a:'Renin',why:'Renin bekerja pada susu.',hint:'enzim lambung yang berhubungan dengan susu.'},
+{c:'Mengubah lemak menjadi asam lemak dan gliserol',a:'Lipase',why:'Lipase dibantu empedu yang mengemulsikan lemak.',hint:'“lipid” artinya lemak.'},
+{c:'Memecah pepton menjadi asam amino di usus halus',a:'Tripsin',why:'Tripsin berasal dari pankreas.',hint:'enzim pankreas untuk protein.'}],[3,1,4,0,2]);
+
+/* kuis */
+const mini='<svg viewBox="60 220 240 250" role="img" aria-label="Diagram organ perut, satu organ ditandai X"><use href="#art"/><circle cx="228" cy="264" r="17" fill="var(--sun)"/><text x="228" y="271" text-anchor="middle" font-size="21" font-weight="800" fill="var(--on-sun)">X</text></svg>';
+const soal=[
+{q:'Zat makanan yang menjadi sumber energi utama tubuh adalah …',o:['Vitamin','Karbohidrat','Mineral','Air'],k:1,e:'Karbohidrat adalah sumber energi utama. Vitamin dan mineral berperan mengatur dan membangun.'},
+{q:'Urutan saluran pencernaan yang benar adalah …',o:['Mulut → lambung → kerongkongan → usus halus → usus besar → anus','Mulut → kerongkongan → lambung → usus besar → usus halus → anus','Mulut → kerongkongan → lambung → usus halus → usus besar → anus','Mulut → kerongkongan → usus halus → lambung → usus besar → anus'],k:2,e:'Setelah lambung, makanan ke usus halus dulu untuk diserap, baru ke usus besar.'},
+{q:'Manakah yang merupakan pencernaan mekanis?',o:['Gigi mengunyah nasi','Ptialin mengubah amilum','Pepsin memecah protein','Lipase memecah lemak'],k:0,e:'Mekanis berarti mengubah ukuran secara fisik. Pilihan lain melibatkan enzim, jadi kimiawi.'},
+{q:'Rina mengunyah nasi cukup lama dan lama-lama terasa manis. Penyebabnya adalah …',o:['Pepsin mengubah protein menjadi pepton','HCl membunuh kuman','Empedu mengemulsikan lemak','Ptialin mengubah amilum menjadi maltosa'],k:3,e:'Ptialin di air ludah mengubah zat tepung menjadi maltosa yang rasanya manis.'},
+{q:'Perhatikan gambar. Organ bertanda X menghasilkan …',img:mini,o:['Ptialin','Pepsin dan HCl','Empedu','Feses'],k:1,e:'X menunjuk lambung. Getah lambung berisi HCl, pepsin, dan renin.'},
+{q:'Gerakan meremas dan mendorong makanan di kerongkongan disebut …',o:['Defekasi','Emulsifikasi','Peristaltik','Absorpsi'],k:2,e:'Gerak peristaltik mendorong bolus menuju lambung.'},
+{q:'Sebagian besar sari makanan diserap oleh …',o:['Vili di usus halus','Dinding kerongkongan','Rektum','Gigi dan lidah'],k:0,e:'Jonjot usus (vili) memperluas permukaan penyerapan, lalu sari makanan dibawa darah.'},
+{q:'Fungsi utama usus besar adalah …',o:['Menghasilkan tripsin','Mencerna protein','Menghasilkan empedu','Menyerap air dari sisa makanan'],k:3,e:'Usus besar menyerap kembali air. Bakteri di dalamnya membantu membentuk feses dan vitamin K.'},
+{q:'Doni jarang makan sayur, kurang minum, dan sudah tiga hari sulit BAB. Doni kemungkinan mengalami … dan sebaiknya …',o:['Diare, mengurangi minum','Sembelit, memperbanyak serat dan air','Maag, makan makanan pedas','Sembelit, mengurangi buah'],k:1,e:'Feses keras karena kurang serat dan air adalah tanda sembelit.'},
+{q:'Enzim yang mengubah lemak menjadi asam lemak dan gliserol adalah …',o:['Amilase','Tripsin','Lipase','Renin'],k:2,e:'Lipase memecah lemak. Amilase untuk amilum, tripsin untuk protein, renin untuk kasein.'}];
+let jawab=Array(soal.length).fill(null);
+function quiz(){
+  const Q=$('#quiz');Q.replaceChildren();Q.className='col';jawab.fill(null);
+  const send=el('button','btn','Lihat Nilai'),stat=el('p','hint');send.type='button';
+  const upd=()=>{const n=jawab.filter(v=>v!==null).length;send.disabled=n<soal.length;stat.textContent=n<soal.length?`${n} dari ${soal.length} soal terjawab`:'Semua sudah dijawab. Cek lagi, lalu lihat nilaimu.'};
+  soal.forEach((s,i)=>{
+    const c=el('div','q',`<b>${i+1}. ${s.q}</b>${s.img||''}`);c.setAttribute('role','group');c.setAttribute('aria-label','Soal '+(i+1));
+    s.o.forEach((t,j)=>{const b=el('button','opt','ABCD'[j]+'. '+t);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{jawab[i]=j;c.querySelectorAll('.opt').forEach((x,y)=>x.setAttribute('aria-pressed',y===j));upd()};c.append(b)});
+    Q.append(c);
+  });
+  send.onclick=hasil;Q.append(stat,send);upd();
+}
+function hasil(){
+  const Q=$('#quiz'),benar=soal.filter((s,i)=>jawab[i]===s.k).length,nilai=Math.round(benar/soal.length*100);
+  const salah=soal.map((s,i)=>jawab[i]===s.k?0:i+1).filter(Boolean);
+  Q.replaceChildren();store.set(nilai);$('#done').hidden=false;
+  Q.append(el('div','q',`<p class="score">${nilai}</p><p><b>${benar} dari ${soal.length} benar.</b> ${nilai>75?'Keren, targetnya tercapai!':'Belum di atas 75. Baca pembahasannya, lalu coba lagi.'}</p>`));
+  const kirim=el('div','q','<b>Kirim hasil ke gurumu</b><p class="hint">Tulis nama, salin, lalu tempel di chat atau tugas kelas.</p>');
+  const nm=el('input');nm.type='text';nm.id='nama';nm.placeholder='Nama dan kelas';nm.setAttribute('aria-label','Nama dan kelas');
+  const cp=el('button','btn','Salin Hasil'),out=el('textarea'),note=el('p','hint');cp.type='button';out.id='salinan';out.rows=4;out.readOnly=true;out.hidden=true;
+  cp.onclick=()=>{const t=`Kuis Sistem Pencernaan\nNama: ${nm.value.trim()||'(belum diisi)'}\nNilai: ${nilai} (${benar}/${soal.length})\nSoal salah: ${salah.join(', ')||'tidak ada'}`;
+    const gagal=()=>{out.value=t;out.hidden=false;out.select();note.textContent='Salin teks di atas secara manual.'};
+    try{navigator.clipboard.writeText(t).then(()=>{note.textContent='Tersalin. Tempelkan ke gurumu.'},gagal)}catch(e){gagal()}};
+  kirim.append(nm,cp,out,note);Q.append(kirim);
+  soal.forEach((s,i)=>{const ok=jawab[i]===s.k;Q.append(el('div','q',`<b>${i+1}. ${s.q}</b>${s.img||''}<p class="msg ${ok?'ok':'no'}">${ok?'✓ Benar':'✗ Salah'} · Jawabanmu: ${s.o[jawab[i]]}</p>${ok?'':`<p><b>Kunci:</b> ${s.o[s.k]}</p>`}<p class="hint">${s.e}</p>`))});
+  const u=el('button','btn alt','Ulangi Kuis');u.type='button';u.onclick=()=>{quiz();$('#kuis').scrollIntoView()};Q.append(u);
+  $('#kuis').scrollIntoView();
+}
+quiz();
+</script>
+
+</body></html>
